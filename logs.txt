@@ -1,0 +1,5 @@
+Executing (default): SELECT `id`, `username`, `name`, `password`, `createdAt`, `updatedAt` FROM `admins` AS `admins` WHERE `admins`.`username` = 'admin';
+Admin user already exists
+Executing (default): SELECT `id`, `username`, `name`, `password`, `createdAt`, `updatedAt` FROM `admins` AS `admins` WHERE `admins`.`username` = 'admin';
+Executing (default): INSERT INTO `admins` (`id`,`username`,`name`,`password`,`createdAt`,`updatedAt`) VALUES (DEFAULT,?,?,?,?,?);
+Validation error
