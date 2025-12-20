@@ -1,5 +1,3 @@
-Executing (default): SELECT `id`, `username`, `name`, `password`, `createdAt`, `updatedAt` FROM `admins` AS `admins` WHERE `admins`.`username` = 'admin';
-Admin user already exists
-Executing (default): SELECT `id`, `username`, `name`, `password`, `createdAt`, `updatedAt` FROM `admins` AS `admins` WHERE `admins`.`username` = 'admin';
-Executing (default): INSERT INTO `admins` (`id`,`username`,`name`,`password`,`createdAt`,`updatedAt`) VALUES (DEFAULT,?,?,?,?,?);
-Validation error
+bro-s-college.onrender.com/api/api/auth/login:1  Failed to load resource: the server responded with a status of 404 ()
+installHook.js:1 Login error: En
+overrideMethod @ installHook.js:1
