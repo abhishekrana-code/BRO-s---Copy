@@ -1,0 +1,276 @@
+:root {
+  --primary-color: #3B82F6; 
+  --primary-color-rgb: 59, 130, 246; 
+  --secondary-color: #545758; 
+  --success-color: #10B981; 
+  --warning-color: #F97316; 
+  --danger-color: #EF4444; 
+  
+  --background-color: #2b2a2a; 
+  --card-background: #535151; 
+  --sidebar-background: #1A1A1A; 
+  --header-background: #1A1A1A; 
+  
+  --text-color: #E5E7EB; 
+  --text-secondary-color: #999d9e; 
+  --text-primary-contrast: #e6e3e3; 
+
+  --border-color: #333333; 
+  --input-background: #282828; 
+  --input-border-focus: var(--primary-color);
+
+  --shadow-dark: rgba(0, 0, 0, 0.6); 
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure all text elements inherit or are explicitly set for readability */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700; /* Bolder headings */
+  color: var(--text-color);
+}
+p {
+  color: var(--text-color);
+}
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* Layout */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--sidebar-background);
+  color: var(--text-color);
+  box-shadow: 3px 0 15px var(--shadow-dark); /* Deeper shadow */
+  padding: 20px 0; /* Adjust padding for internal spacing */
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .logo {
+  font-size: 1.8rem; /* Larger logo */
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+  color: var(--primary-color);
+  padding: 0 20px;
+}
+
+.sidebar .nav-link {
+  color: var(--text-secondary-color);
+  padding: 12px 25px; /* More horizontal padding */
+  margin-bottom: 5px;
+  transition: all 0.3s ease;
+  border-left: 5px solid transparent; /* For active indicator */
+}
+
+.sidebar .nav-link:hover, 
+.sidebar .nav-link.active {
+  background-color: rgba(var(--primary-color-rgb), 0.1); /* Subtle background highlight */
+  color: var(--text-primary-contrast); /* White text on hover/active */
+  border-left-color: var(--primary-color); /* Primary color bar on active */
+  transform: translateX(5px); /* Slight movement for depth */
+}
+
+.main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background-color: var(--header-background);
+  padding: 15px 30px; /* More padding for header */
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px var(--shadow-dark); /* Subtle header shadow */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header h4 {
+  color: var(--text-primary-contrast);
+}
+.header .text-white {
+  color: var(--text-primary-contrast) !important;
+}
+
+
+.page-content {
+  flex-grow: 1;
+  padding: 30px; /* Consistent page padding */
+}
+
+/* Cards */
+.card {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color); /* Subtle border */
+  border-radius: 8px; /* Slightly less rounded */
+  box-shadow: 0 8px 25px var(--shadow-dark); /* Enhanced shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px); /* More pronounced lift */
+  box-shadow: 0 15px 35px var(--shadow-dark); /* Even deeper shadow on hover */
+}
+.card-title {
+  color: var(--text-color);
+}
+.card-text {
+  color: var(--text-secondary-color);
+}
+
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--text-primary-contrast);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); /* Stronger button shadow */
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-color); /* Ensure color stays */
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+.btn-danger {
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
+  color: var(--text-primary-contrast);
+}
+.btn-danger:hover {
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+
+/* Forms */
+.form-control, .form-select {
+  background-color: var(--input-background);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.form-control::placeholder {
+  color: var(--text-secondary-color);
+  opacity: 0.7;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: var(--input-background);
+  color: var(--text-color);
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 0.25rem rgba(var(--primary-color-rgb), 0.25);
+}
+
+.form-check-input {
+  background-color: var(--input-background);
+  border-color: var(--border-color);
+}
+.form-check-input:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+.form-check-label {
+  color: var(--text-color);
+}
+.form-label {
+  color: var(--text-secondary-color); /* Labels slightly muted */
+}
+
+
+/* Tables */
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  color: var(--text-color); /* Main table text color */
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--primary-color); /* Primary color accent for headers */
+  color: var(--text-primary-contrast); /* White text for table headers */
+  padding: 12px 15px;
+  background-color: #2a2a2a; /* Slightly different background for header */
+}
+
+.table tbody tr {
+  background-color: var(--card-background); /* Rows use card background */
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table tbody tr:hover {
+  background-color: #282828; /* Lighter background on hover */
+  cursor: pointer;
+}
+
+.table tbody td {
+  padding: 12px 15px;
+  border-top: 1px solid var(--border-color); /* Only top border for cleaner look */
+  color: var(--text-secondary-color); /* Row text slightly muted */
+}
+
+/* List Groups (for notices) */
+.list-group-item {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  margin-bottom: 8px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.list-group-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+.list-group-item h5 {
+  color: var(--primary-color);
+}
+.list-group-item p {
+  color: var(--text-color);
+}
+.list-group-item small {
+  color: var(--text-secondary-color);
+}
+
+/* Alert messages */
+.alert {
+  border-radius: 5px;
+  padding: 10px 15px;
+  margin-top: 15px;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+.alert-danger {
+  background-color: #441010;
+  color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+.alert-success {
+  background-color: #104410;
+  color: var(--success-color);
+  border-color: var(--success-color);
+}
