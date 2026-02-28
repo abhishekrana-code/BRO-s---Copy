@@ -1,7 +1,7 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const sequelize = require('./config/database');
-require('dotenv').config();
 
 const app = express();
 
@@ -17,30 +17,6 @@ app.use('/api/notices', require('./routes/notice'));
 app.use('/api/results', require('./routes/result'));
 app.use('/api/subjects', require('./routes/subject'));
 app.use('/api/timetables', require('./routes/timetable'));
-
-// --- TEMPORARY DEBUG ROUTE ---
-const { Admin } = require('./models');
-const bcrypt = require('bcryptjs');
-app.get('/api/fix-admin', async (req, res) => {
-  try {
-    const hashedPassword = await bcrypt.hash('admin', 10);
-    const [admin, created] = await Admin.findOrCreate({
-      where: { username: 'admin' },
-      defaults: { password: hashedPassword }
-    });
-
-    if (!created) {
-      admin.password = hashedPassword;
-      await admin.save();
-      res.send('Admin user updated. Password is: admin');
-    } else {
-      res.send('Admin user created. Password is: admin');
-    }
-  } catch (err) {
-    res.status(500).send('Error: ' + err.message);
-  }
-});
-// -----------------------------
 
 app.get('/', (req, res) => {
   res.send('Backend server is running');

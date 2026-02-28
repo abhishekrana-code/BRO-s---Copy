@@ -9,6 +9,7 @@ const seedAdmin = async () => {
       const hashedPassword = await bcrypt.hash('admin', 10);
       await Admin.create({
         username: 'admin',
+        name: 'System Admin', // Added required name field
         password: hashedPassword,
       });
       console.log('Admin user created successfully');
